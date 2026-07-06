@@ -1,0 +1,8 @@
+<Project>
+  <!-- docs: https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2022#directorybuildprops-and-directorybuildtargets -->
+  <Import Project="../Directory.Build.targets" Condition="Exists('../Directory.Build.targets')" />
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

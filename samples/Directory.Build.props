@@ -1,0 +1,8 @@
+<Project>
+  <!-- docs: https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2022#directorybuildprops-and-directorybuildtargets -->
+  <Import Project="../Directory.Build.props" Condition="Exists('../Directory.Build.props')" />
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+</Project>

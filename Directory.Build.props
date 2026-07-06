@@ -1,0 +1,18 @@
+<Project>
+  <!-- docs: https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2022#directorybuildprops-and-directorybuildtargets -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- This warning only appear when packing A STABLE version, it will not be visible in PR build that generate preview version -->
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
+
+    <!-- See https://aka.ms/dotnet/msbuild/customize for more details on customizing your build -->
+    <!-- <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath> -->
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+    <RestoreEnablePackagePruning>false</RestoreEnablePackagePruning>
+  </PropertyGroup>
+
+  <ItemGroup Label="Cve Transitive Pinning">
+    <PackageVersion Include="Microsoft.OpenApi" Version="2.9.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Api">
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.*" />
+
+    <PackageVersion Include="Scalar.AspNetCore" Version="2.*" />
+    <PackageVersion Include="Scalar.AspNetCore.Microsoft" Version="2.*" />
+
+    <PackageVersion Include="Microsoft.Identity.Web" Version="4.*" />
+    <PackageVersion Include="Polly" Version="8.*" />
+    <PackageVersion Include="FluentValidation" Version="12.*" />
+  </ItemGroup>
+
+  <ItemGroup Label="Telemetry">
+    <PackageVersion Include="Microsoft.Extensions.Telemetry" Version="10.*" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.16.*" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.16.*" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.16.*" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.16.*" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.15.*" />
+  </ItemGroup>
+
+  <ItemGroup Label="Redis">
+    <PackageVersion Include="StackExchange.Redis" Version="2.*" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.*" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.StackExchangeRedis" Version="1.16.0-beta.1" />
+  </ItemGroup>
+
+</Project>

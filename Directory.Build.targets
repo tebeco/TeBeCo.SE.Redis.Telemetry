@@ -1,0 +1,7 @@
+<Project>
+  <!-- docs: https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2022#directorybuildprops-and-directorybuildtargets -->
+
+  <ItemGroup Label="NuGet Audit Suppress">
+
+  </ItemGroup>
+</Project>

@@ -1,0 +1,49 @@
+services:
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - CompanyWebApi
+    restart: unless-stopped
+
+  # https://github.com/grafana/docker-otel-lgtm/discussions/151#discussioncomment-11393365
+  otel-lgtm:
+    image: docker.io/grafana/otel-lgtm:latest
+    container_name: otel-lgtm
+    environment:
+      - GF_PATHS_DATA=/data/grafana
+    ports:
+      - "3000:3000" # Port for Grafana
+      - "9090:9090" # Port for Prometheus
+      - "3100:3100" # Port for Loki
+      - "3200:3200" # Port for Tempo
+      - "4317:4317" # Port for OTLP gRPC
+      - "4318:4318" # Port for OTLP HTTP
+  #   volumes:
+  #     - ./default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - NominalApi
+    restart: unless-stopped
+    # volumes:
+    #   # Loki data (logs)
+    #   - ./loki-data/loki:/loki
+    #   - ./loki-data/otel-lgtm/loki-config.yaml:/otel-lgtm/loki-config.yaml:ro Configuration
+    #   # Prometheus data (metrics)
+    #   - ./prometheus-software-data/data/prometheus:/data/prometheus
+    #   - ./prometheus-software-data/otel-lgtm/run-prometheus.sh:/otel-lgtm/run-prometheus.sh:ro Configuration
+    #   # Tempo data (traces)
+    #   - ./tempo-data/tmp/tempo/wal:/tmp/tempo/wal
+    #   - ./tempo-data/tmp/tempo/blocks:/tmp/tempo/blocks
+    #   - ./tempo-data/tmp/tempo/generator/wal:/tmp/tempo/generator/wal
+    #   - ./tempo-data/tmp/tempo/generator/traces:/tmp/tempo/generator/traces
+    #   - ./tempo-data/otel-lgtm/tempo-config.yaml:/otel-lgtm/tempo-config.yaml:ro Configuration
+    #   # Grafana data (dashboards)
+    #   - ./grafana-data/data/grafana:/data/grafana
+    #   - ./grafana-data/otel-lgtm/run-grafana.sh:/otel-lgtm/run-grafana.sh:ro Configuration
+
+networks:
+  CompanyWebApi:
+    driver: bridge
+    internal: false # Set to true if you want to isolate NetA completely from external networks
